@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhinav Tic Tac Toe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="card">
+    <h1>Abhinav Tic Tac Toe</h1>
+
+    <div class="controls">
+      <div>
+        <label class="muted">Mode:</label>
+        <select id="mode" class="btn small">
+          <option value="pvp">2 Players</option>
+          <option value="cpu">Vs CPU</option>
+        </select>
+      </div>
+
+      <div id="firstPickWrap">
+        <label class="muted">First:</label>
+        <select id="first" class="btn small">
+          <option value="O">O</option>
+          <option value="X">X</option>
+        </select>
+      </div>
+
+      <button id="restart" class="btn">Restart</button>
+      <div class="status" id="status">Turn: <strong id="turn">O</strong></div>
+    </div>
+
+    <div class="board" id="board"></div>
+
+    <div class="meta">
+      <div class="muted">Smart CPU (Minimax) • Animated • Responsive</div>
+      <div class="muted" style="margin-left:auto;">Created by Abhinav ❤️</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

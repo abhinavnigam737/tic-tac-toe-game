@@ -1,0 +1,81 @@
+:root {
+  --bg: #0e162b;
+  --accent: #00d4ff;
+  --win: #00ff99;
+  --muted: #94a3b8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: radial-gradient(circle at top, #0b1023, #050814);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.card {
+  width: 100%;
+  max-width: 520px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  animation: fadeIn 0.8s ease-out;
+}
+
+h1 { text-align:center; font-weight:700; margin-bottom:10px; letter-spacing:1px; }
+
+.controls { display:flex; flex-wrap:wrap; align-items:center; gap:10px; justify-content:center; margin-bottom:15px; }
+
+.btn {
+  background:none;
+  border:1px solid rgba(255,255,255,0.2);
+  padding:8px 12px;
+  border-radius:8px;
+  color: var(--muted);
+  cursor:pointer;
+  transition:0.25s;
+}
+.btn:hover { background: var(--accent); color:#021020; border:none; transform: scale(1.05); }
+.btn.small { font-size:13px; padding:6px 8px; }
+
+.status { font-weight:600; color: var(--muted); }
+
+.board {
+  display:grid;
+  grid-template-columns: repeat(3,1fr);
+  gap:8px;
+  padding:10px;
+  background: rgba(255,255,255,0.02);
+  border-radius:10px;
+  perspective: 800px;
+}
+
+.cell {
+  background: rgba(255,255,255,0.08);
+  aspect-ratio:1/1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:50px;
+  font-weight:bold;
+  color:white;
+  border-radius:10px;
+  cursor:pointer;
+  transition: transform 0.2s, background 0.3s, color 0.3s;
+}
+
+.cell:hover { transform: translateY(-5px) scale(1.03); background: rgba(255,255,255,0.15); }
+.cell.taken { animation: popIn 0.25s ease-out; }
+.cell.win { background: var(--win); color:#021010; transform: scale(1.1); }
+
+.meta { text-align:center; margin-top:15px; font-size:13px; color: var(--muted); }
+
+@keyframes popIn { from { transform:scale(0); } to { transform: scale(1); } }
+@keyframes fadeIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
